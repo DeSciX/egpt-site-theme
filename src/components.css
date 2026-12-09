@@ -1,0 +1,174 @@
+/* components: the interactive pieces a test or procedure page needs on top of tokens.css. Opt-in: a page carries this
+   file only when its chrome asks for it (renderChrome `components: true`), placed after the tokens and before the app's
+   CSS. Every rule uses the theme's tokens; this file adds four outcome tokens and nothing else to :root. Dark only. */
+:root{
+  --fail:#f08a80;      /* an outcome that fails and stops */
+  --indet:#e6c25c;     /* an outcome that is indeterminate and stops */
+  --declined:#93c2ea;  /* an outcome that declines with a stated objection and stops */
+  --go:#7fd8a8;        /* the outcome that goes on (the green of .wallet .ok, made a token) */
+}
+
+/* a reading column with a docket of parts: a rail on a desktop, a sticky strip on a phone */
+.test{padding-block:56px 140px}
+.test-frame{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.docket ol{list-style:none;margin:0;padding:0;counter-reset:part;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.docket li{counter-increment:part;flex:none}
+.docket a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg2);color:var(--ink2);font-size:14px;line-height:1.3;text-decoration:none}
+.docket a::before{content:counter(part);grid-row:1 / span 2;font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.docket a > *{grid-column:2;min-width:0}
+.docket li.extra a::before{content:"+"}
+.docket a small{display:none;color:var(--mute);font-size:13px}
+.docket a:hover,.docket a[aria-current="true"]{border-color:var(--cyan);color:var(--ink);text-decoration:none}
+.docket a[aria-disabled="true"]{opacity:.4}
+.docket p{font-size:13px;color:var(--mute);margin-top:12px}
+@media (max-width:899px){.docket{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:10;background:var(--bg);margin-inline:-20px;padding:10px 20px;border-bottom:1px solid var(--line)}.docket p{display:none}}
+@media (min-width:900px){
+  .test-frame{grid-template-columns:240px minmax(0,1fr);gap:56px}
+  .docket{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);align-self:start}
+  .docket ol{display:block;border-left:1px solid var(--line2)}
+  .docket a{border:0;border-left:2px solid transparent;border-radius:0;background:none;margin-left:-1px;padding:9px 0 9px 14px}
+  .docket a small{display:block}
+  .docket a:hover,.docket a[aria-current="true"]{border-left-color:var(--cyan)}
+}
+.parts{display:grid;gap:72px;min-width:0;max-width:760px}
+.part{display:grid;gap:14px;scroll-margin-top:140px;min-width:0}
+.part > h2{font-size:clamp(26px,3.4vw,36px)}
+.part > .role{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);order:-1}
+.part h3{margin-top:10px}
+.part p{color:var(--ink2)}
+.part .byline{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink2)}
+.part .def{font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.closed-note{font-size:14px;color:var(--mute);border-left:2px solid var(--line2);padding-left:14px}
+
+/* a title block in the hero: a quotation with its source, a row of short facts, a credit line */
+.hero blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--ink)}
+.hero blockquote cite{display:block;margin-top:8px;font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.hero .fact{display:flex;flex-wrap:wrap;gap:6px 26px;font-family:var(--mono);font-size:15px;color:var(--ink2)}
+.hero .cred{max-width:70ch;font-size:15px;color:var(--ink2)}
+
+/* switches: one segmented choice */
+.switches{display:grid;gap:10px;margin-bottom:40px}
+.switch{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:6px}
+.switch b{font-family:var(--sans);font-weight:600;font-size:15px;margin-right:4px}
+.switch label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:4px;font-size:15px;color:var(--ink2);cursor:pointer}
+.switch label:has(input:checked){background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink);font-weight:600}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch label:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+.ways{display:flex;flex-wrap:wrap;gap:8px}
+.ways button{min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink2);font-family:var(--sans);font-size:15px;cursor:pointer}
+.ways button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+
+/* seat markers: who a text goes to, and which conversation that is */
+.seat{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.seat::before{content:attr(data-n);display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font-size:12px;letter-spacing:0}
+.seat[data-seat="reader"]::before{content:"";background:var(--gold);border-color:var(--gold)}
+.seat[aria-disabled="true"]{opacity:.35}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seats > div{background:var(--bg2);padding:18px;display:grid;gap:8px;align-content:start;font-size:15px;color:var(--ink2)}
+.seats b{color:var(--ink);font-weight:600}
+
+/* copy blocks: one text, sent whole, to one seat */
+.copyblock{border:1px solid var(--line2);border-radius:6px;background:var(--bg2);overflow:hidden;min-width:0}
+.copyblock > header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.copyblock > header .acts{display:flex;flex-wrap:wrap;gap:8px}
+.copyblock > header .btn{min-height:44px}
+.copyblock .body{padding:14px 16px;max-height:340px;overflow:auto;font-size:15.5px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.copyblock pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.copyblock .whose{padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.copyblock.copied > header{background:rgba(127,216,168,.10)}
+.copyblock[aria-disabled="true"]{opacity:.45}
+
+/* outcomes and decisions: each a choice whose colour and label both carry its kind */
+.outcomes{display:grid;gap:8px}
+.outcome{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:6px;background:var(--bg2);cursor:pointer;font-size:15.5px;color:var(--ink)}
+.outcome input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--cyan)}
+.outcome > span{grid-column:2;min-width:0}
+.outcome b.k{grid-column:2;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.outcome[data-k="fail"]{border-left-color:var(--fail)} .outcome[data-k="fail"] b.k{color:var(--fail)}
+.outcome[data-k="indet"]{border-left-color:var(--indet)} .outcome[data-k="indet"] b.k{color:var(--indet)}
+.outcome[data-k="declined"]{border-left-color:var(--declined)} .outcome[data-k="declined"] b.k{color:var(--declined)}
+.outcome[data-k="go"]{border-left-color:var(--go)} .outcome[data-k="go"] b.k{color:var(--go)}
+.outcome:has(input:checked){border-color:var(--ink2)}
+.outcome:has(input:disabled){cursor:not-allowed;opacity:.7}
+.next{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--ink)}
+
+/* a stop: the run's result, drawn as a result and never as an error */
+.stop{border:1px solid var(--line2);border-top:4px solid var(--k,var(--line2));border-radius:6px;background:var(--panel);padding:26px 26px 22px;display:grid;gap:14px}
+.stop[data-k="fail"]{--k:var(--fail)} .stop[data-k="indet"]{--k:var(--indet)} .stop[data-k="declined"]{--k:var(--declined)} .stop[data-k="go"]{--k:var(--go)}
+.stop .label{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
+.stop h3{font-size:28px}
+.stop .verbatim{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink)}
+.stop .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+
+/* a count reported by its own author, and the form controls of a test */
+.tally{display:grid;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
+.tally blockquote{margin:0;font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--ink)}
+.tally cite{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.test select,.test textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;color:var(--ink);font-family:var(--sans);font-size:16px;padding:12px 14px;min-height:44px}
+.test textarea{min-height:120px;resize:vertical}
+label.f{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
+
+/* a picker of listed items: one row each, every row at full height in the page's own flow (no inner scroll box, so no row is ever cut); an item that cannot be chosen says why beside it */
+.picker{display:grid;gap:6px}
+.picker .item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);cursor:pointer}
+.picker .item:has(input:checked){border-color:var(--cyan)}
+.picker .item[aria-disabled="true"]{cursor:default;border-style:dashed}
+.picker .item input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--cyan)}
+.picker .item > div{min-width:0;display:grid;gap:6px}
+.picker .num{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+.picker .q{font-size:15px;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.picker .finding{font-size:14px;color:var(--ink2)}
+.picker .note{font-size:14px;line-height:1.5;color:var(--ink);border-left:2px solid var(--gold);padding-left:12px}
+.picker .note cite{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:4px}
+
+/* a long text in a reader of its own: the whole text, never a summary, with its own headings as an index */
+.reader{border:1px solid var(--line2);border-radius:6px;background:var(--bg2);overflow:hidden;min-width:0}
+.reader > summary{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;list-style:none;font-weight:600;color:var(--ink);min-height:44px}
+.reader > summary::-webkit-details-marker{display:none}
+.reader > summary span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute)}
+.reader-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.reader-bar progress{flex:1 1 160px;height:6px;accent-color:var(--cyan)}
+.reader-body{display:grid;grid-template-columns:minmax(0,1fr)}
+.reader-index{max-height:180px;overflow:auto;border-bottom:1px solid var(--line);padding:10px 16px}
+.reader-index a{display:block;padding:6px 0;font-size:14px;color:var(--ink2)}
+.reader-index a[data-d="3"]{padding-left:14px;font-size:13.5px}
+.reader-index a[aria-current="true"]{color:var(--cyan)}
+.reader-text{max-height:72vh;overflow:auto;padding:8px 20px 28px;scroll-behavior:smooth;min-width:0}
+.reader-text .prose{font-size:16px;line-height:1.6}
+@media (min-width:900px){.reader-body{grid-template-columns:230px minmax(0,1fr)}.reader-index{max-height:72vh;border-bottom:0;border-right:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.reader-text{scroll-behavior:auto}}
+
+/* authored prose set in reading type: a text rendered from its source, as written */
+.prose{font-family:var(--serif);font-size:clamp(17px,1.4vw,18.5px);line-height:1.65;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.prose p{margin:0 0 1em;color:var(--ink)}
+.prose h1,.prose h2,.prose h3,.prose h4{margin:1.4em 0 .5em;font-size:1.3em}
+.prose h1{font-size:1.6em}
+.prose blockquote{margin:1em 0 1.2em;padding-left:1em;border-left:2px solid var(--line2);color:var(--ink2)}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1em}
+.prose li{margin:0 0 .4em}
+.prose table{border-collapse:collapse;font:400 14px/1.45 var(--sans);display:block;overflow-x:auto;max-width:100%;margin:0 0 1.2em}
+.prose th,.prose td{border:1px solid var(--line2);padding:6px 10px;text-align:left;vertical-align:top;min-width:7em}
+.prose th{background:var(--panel);color:var(--ink)}
+.prose details{margin:0 0 1em;border:1px solid var(--line);border-radius:4px;padding:8px 12px;background:var(--bg2)}
+.prose summary{cursor:pointer;font-family:var(--sans);font-size:15px;color:var(--ink2)}
+.prose pre{white-space:pre-wrap;font-size:13px}
+.prose .xlink{text-decoration:underline dotted;text-decoration-color:var(--line2);text-underline-offset:.18em}
+
+/* marks: a part of a text its author has not finished, and words that wait on their author's approval */
+.unfinished{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:4px 10px;border:1px dashed var(--indet);border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--indet)}
+.marks-on [data-pending-approval]{outline:1px dashed var(--gold);outline-offset:3px}
+
+/* the crossing between two sites, and the banner shown on arrival from the other one */
+.crossing{border:1px solid var(--cyan2);border-radius:6px;background:var(--panel);padding:26px 26px 22px;display:grid;gap:14px}
+.crossing blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink)}
+.crossing cite{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.arrived{border-bottom:1px solid var(--line);background:var(--bg2);font-size:15px;color:var(--ink2)}
+.arrived .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:12px}
+
+/* the desk: a bar fixed to the foot of the screen, saying which conversations are open and what the clipboard holds */
+.desk{position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(11,15,20,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.desk .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:52px;padding-block:8px}
+.desk .carry{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.desk .carry b{color:var(--cyan);font-weight:500}
+@media (max-width:520px){.desk .seat{font-size:0;gap:0}.desk .carry{margin-left:0;flex-basis:100%}}
