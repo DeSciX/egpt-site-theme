@@ -7,15 +7,15 @@ owns its spec, its chrome data (brand, links, legal line), its fragments and its
 with the CLI; an app that writes its own page takes the same chrome from `./chrome` `renderChrome`.
 
 ```
-npm i -D --save-exact @descix/egpt-site-theme@0.2.0-p3 @descix/frqtl-web@0.6.1-p3.1 @descix/app-sdk@0.10.1
-# or @descix/frqtl-web@0.7.0-p4, with the app's roster file named in the spec ("roster")
+npm i -D --save-exact @descix/egpt-site-theme@0.2.0-p4 @descix/frqtl-web@0.6.1-p3.1 @descix/app-sdk@0.10.1
+# or @descix/frqtl-web@0.7.0-p5, with the app's roster file named in the spec ("roster")
 npx egpt-site-theme build frontpage/<app>.json --out site
 ```
 
 `@descix/frqtl-web` (the showcase roster: `./registry`) and `@descix/app-sdk` (the bridge file: `./scaffold`; the
 share.json contract: `./share`) are peer dependencies, pinned exactly by the app; the build resolves both from the app's
 directory, so the tiles are the roster release the app pins. The `@descix/frqtl-web` peer accepts `0.6.1-p3.1` (its
-registry ships the showcase rows, `EXHIBITS`, and the tile link writer) or `0.7.0-p4` or `0.7.0-p3` (its registry ships
+registry ships the showcase rows, `EXHIBITS`, and the tile link writer) or `0.7.0-p5` (its registry ships
 none: the rows are the app's own roster file, normalized by the registry's `normalizeRoster`; the spec names it,
 `roster`). `0.6.1`'s registry ships no tile link writer (`showcaseHref`, `showcaseUrl`, `SHOWCASE_SITE`), so a build
 with it refuses, and the peer does not name it.
@@ -37,6 +37,36 @@ One owner module per door.
 | `./share` | `src/share.mjs` | `shareJson`, `shareFiles`, `validateShareBlock`, `loadShareContract(fromDir)`, `SHARE_ASSETS`, `SHARE_DIR` (the file name is `@descix/app-sdk/share` `SHARE_JSON_FILE`) |
 | `./gates` | `src/gates.mjs` | `assertPage(html, ctx)` (the one check of an assembled page), `assertTheme(partials, css)`, `assertNoRemote(text, where)`, `REMOTE_REF`, `stampOf` |
 | `./request` | `src/request.mjs` | `REQUEST_FIELDS` (the one table of the forms' controls and the record field each fills), `FORMS`, `formFields(key)`, `INTAKE`, `PROPOSAL_KINDS`, `TEXT_LIMITS`, `EXTRA_MAX_KEYS`, `RECORD_FIELDS`, `REFUSALS`, `SIGNED_OUT_MESSAGE`, `intakeOf`, `scriptConfig`, `normalizeProposal`, `REFUSED_SPEC_KEYS` |
+| `./components` | `src/components.mjs` | `COMPONENTS_FILE`, `componentsCss()`, `OUTCOME_TOKENS`, `componentClasses(css)`, `assertComponents(css, tokens)` — the opt-in components CSS (see "Components") |
+| `./components.css` | `src/components.css` | the components: outcome colours, seat markers, copy blocks, outcomes and stops, the picker, the long-text reader, switches, the docket, authored prose, the two marks, the crossing and the desk |
+
+
+## Components
+
+A page that runs a test or a procedure (seats, texts copied whole to another conversation, outcomes that stop a run)
+carries the components CSS: `renderChrome({..., components: true})` places `components.css` in the theme CSS after the
+tokens and before the app's CSS, under a `/* components */` line. Without `components` the CSS is unchanged, byte for
+byte. `components.css` adds four tokens to `:root`, the outcome colours `--fail`, `--indet`, `--declined` and `--go`
+(`OUTCOME_TOKENS`, keyed by the outcome kind a page puts in `data-k`), and uses no other token the theme does not
+declare (`assertComponents`, run by `renderChrome`). Its classes (`componentClasses()` reads them off the file):
+
+| Piece | Classes |
+|---|---|
+| hero title block | `.hero blockquote` (with its `cite`), `.hero .fact` (a row of short facts), `.hero .cred` (a credit line) |
+| reading column and docket | `.test`, `.test-frame`, `.docket` (a rail at 900 px and wider, a sticky strip below; `li.extra` numbers its item `+`), `.parts`, `.part`, `.role`, `.byline`, `.def`, `.small`, `.closed-note` |
+| switches | `.switches`, `.switch` (radio labels), `.ways` (buttons with `aria-pressed`) |
+| seat markers | `.seat` (`data-n` is the conversation number; `data-seat="reader"` is the gold dot), `.seats` |
+| copy blocks | `.copyblock` with a `header` (`.acts`), `.body`, `pre`, `.whose`; `.copied`; `aria-disabled` |
+| outcomes and stops | `.outcomes`, `.outcome` (`data-k`, `b.k` the label), `.next`, `.stop` (`data-k`, `.label`, `.verbatim`, `.acts`) |
+| counts and controls | `.tally` (a count quoted from its author, with its `cite`), `.test select`, `.test textarea`, `label.f` |
+| picker | `.picker`, `.item` (`aria-disabled` for an item that cannot be chosen), `.num`, `.q`, `.finding`, `.note` |
+| long-text reader | `.reader`, `.reader-bar`, `.reader-body`, `.reader-index`, `.reader-text` |
+| authored prose | `.prose`, `.xlink` (a link whose target is not on the page, set as text) |
+| marks | `.unfinished` (a part its author has not finished), `.marks-on [data-pending-approval]` (words that wait on their author's approval, outlined while the page carries `.marks-on`) |
+| crossing | `.crossing`, `.arrived` (the banner shown on arrival from another site) |
+| desk | `.desk` (fixed to the foot of the screen), `.carry` (what the clipboard holds) |
+
+Inside `.arrived`, `.desk` and `.copyblock` it also sets the theme's own `.wrap` and `.btn`.
 
 ## CLI
 
@@ -92,11 +122,12 @@ roster's `showcaseHref(row)` on the showcase app's own page (`app === SHOWCASE_S
 
 ## Chrome
 
-`renderChrome({brand, nav, footer, login?, app_css?}, {partials?, where?})` (`./chrome`) renders the page chrome from
+`renderChrome({brand, nav, footer, login?, components?, app_css?}, {partials?, where?})` (`./chrome`) renders the page chrome from
 data and returns `{css, nav, footer, files}`:
 
-- `css`: the theme CSS for one `<style>`: the fonts' `@font-face` rules, `tokens.css`, the app's CSS (`app_css`,
-  under a `/* <name> */` line) and, with a login button, the login CSS, in that order.
+- `css`: the theme CSS for one `<style>`: the fonts' `@font-face` rules, `tokens.css`, with `components: true` the
+  components CSS (see "Components"), the app's CSS (`app_css`, under a `/* <name> */` line) and, with a login button,
+  the login CSS, in that order.
 - `nav`: the `<nav class="nav">` header: the brand, the links and, when `login` is set, the Powch login button
   (`#descix-login`, its label `login`) after the links. The button is markup only; on a built page the theme's login
   script drives it (see "Login button").
@@ -286,7 +317,7 @@ the generator's Google Fonts link against the built `<style>`'s fonts and tokens
 whose vendored spec said `"template"` (the test plants the Courant chrome data, `test/fixtures/courant-chrome.json`),
 the one nav link the generator wrote class-first.
 
-`test/roster-file.test.mjs` builds with the real 0.7 registry (the devDependency alias `frqtl-web-0.7`, `0.7.0-p4`) and
+`test/roster-file.test.mjs` builds with the real 0.7 registry (the devDependency alias `frqtl-web-0.7`, `0.7.0-p5`) and
 the showcase app's own roster (`test/fixtures/roster-0.7`, vendored by sha256): the tiles, links, stills and
 through-line, the page gate on a planted href, and each roster-file refusal; the showcase page is built once per 0.7
 alternative of the peer range (each a devDependency alias). `test/conformance.test.mjs` holds every peer alternative to

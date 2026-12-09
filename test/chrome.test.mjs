@@ -94,7 +94,7 @@ test('one renderer: only ./chrome reads the header, footer and login partials an
 
 test('chrome data: normalizeChrome refuses an unknown key, a missing part and a malformed link; the spec\'s "template" chrome is removed, naming the data', () => {
   assert.doesNotThrow(() => normalizeChrome(CHROME));
-  assert.deepEqual(Object.keys(CHROME_KEYS), ['brand', 'nav', 'footer', 'login', 'app_css']);
+  assert.deepEqual(Object.keys(CHROME_KEYS), ['brand', 'nav', 'footer', 'login', 'components', 'app_css']);
   assert.throws(() => normalizeChrome({ ...CHROME, logo: 'x' }), /unknown chrome key "logo"/);
   assert.throws(() => normalizeChrome({ ...CHROME, brand: { name: 'x' } }), /brand is \{name, tag\}/);
   assert.throws(() => normalizeChrome({ ...CHROME, nav: [{ text: 'x' }] }), /nav\[0\]: a link needs an href/);
