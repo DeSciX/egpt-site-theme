@@ -108,7 +108,7 @@ test('chrome data: normalizeChrome refuses an unknown key, a missing part and a 
 });
 
 test('the header and footer copy slots are removed: an override that names one refuses, naming the chrome data that replaced it', () => {
-  assert.equal(Object.keys(REFUSED_SLOTS).length, 21, 'nav.b, nav.span, nav.a.1-6, nav.mono, footer.b, footer.span, footer.a.1-9, footer.legal');
+  assert.equal(Object.keys(REFUSED_SLOTS).length, 27, 'nav.b, nav.span, nav.a.1-6, nav.mono, footer.b, footer.span, footer.a.1-9, footer.legal, and the wallet check\'s request.b, request.need.1-2, request.btn.1-2, request.bal');
   assert.throws(() => normalizeCopy({ schema: COPY_SCHEMA, slots: { 'nav.b': 'DeSciX' } }, 'c.json'), /c\.json: slot nav\.b was removed; its replacement is the spec's brand\.name/);
   assert.throws(() => normalizeCopy({ schema: COPY_SCHEMA, slots: { 'footer.a.9': 'x' } }, 'c.json'), /footer\.links/);
   const P = loadPartials();

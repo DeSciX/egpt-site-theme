@@ -1300,36 +1300,6 @@
   "default": "Not sure yet"
  },
  {
-  "id": "request.b",
-  "kind": "text",
-  "default": "Wallet check"
- },
- {
-  "id": "request.need.1",
-  "kind": "html",
-  "default": "A licence is paid in EGPT. The next enterprise licence needs <span id=\"need-amt\">10,000,000</span> EGPT."
- },
- {
-  "id": "request.btn.1",
-  "kind": "text",
-  "default": "Connect wallet (Powch)"
- },
- {
-  "id": "request.bal",
-  "kind": "html",
-  "default": "Balance: <b id=\"bal-amt\">—</b> EGPT · <span id=\"bal-verdict\"></span>"
- },
- {
-  "id": "request.btn.2",
-  "kind": "text",
-  "default": "Buy EGPT on the markets ↗"
- },
- {
-  "id": "request.need.2",
-  "kind": "text",
-  "default": "Placeholder: on the live site the Powch SDK reads your wallet; nothing is read here."
- },
- {
   "id": "request.btn.3",
   "kind": "text",
   "default": "Send the request"

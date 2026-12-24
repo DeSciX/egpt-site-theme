@@ -2,7 +2,7 @@
 // the file set and every file by sha256 (files.json) except the bridge file (the pinned @descix/app-sdk's, below), index.html byte for byte except the one provenance line, and
 // share.json byte for byte. Used by test/zero-diff.test.mjs and by scripts/publish-gate.sh's install smoke test.
 //
-// What is normalised: the head's fonts (unFonts), the one Courant nav link's attribute order on a page planted with the
+// What is normalised: the head's fonts (unFonts), the wallet-check CSS the generator's tokens carried (unWallet), the one Courant nav link's attribute order on a page planted with the
 // Courant chrome (unMono), the proposal forms' regions on a page that carries the licence form (HOOK_REGIONS), and the line `<body data-frontpage-…>` (the generator stamped data-frontpage-template and the
 // library's HEAD; the theme stamps data-frontpage-theme, data-frontpage-roster and the app repository's HEAD).
 import crypto from 'node:crypto';
@@ -62,6 +62,16 @@ export const unPhone = h => {
   if (n !== 1) throw new Error(`built page: the phone-width CSS is there ${n} times, wants 1`);
   return h.replace(PHONE_CSS_REGION, '');
 };
+// The licence form's wallet check, removed in 0.2.0-p5: the generator's tokens carried its CSS, the theme's carry none.
+// Taken out of the generator's page, exactly once (test/request.test.mjs holds the built page free of it).
+export const WALLET_CSS = `/* wallet check */
+.wallet{border:1px solid var(--line2);border-radius:6px;background:var(--bg2);padding:18px 20px;display:grid;gap:12px}
+.wallet .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.wallet .bal{font-family:var(--mono);font-size:14px;color:var(--ink2)}
+.wallet .bal b{color:var(--ink);font-weight:500}
+.wallet .need{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.wallet .ok{color:#7fd8a8}.wallet .short{color:var(--gold)}
+`;
 // The proposal forms' CSS (partials/forms.css), added to the head of a page that carries a form: taken out of the built
 // page (exactly once there); its own test holds it (test/request.test.mjs).
 export const FORMS_CSS_REGION = /\n\/\* forms \*\/\n[^\n]*\n(?=<\/style>)/;
@@ -97,9 +107,10 @@ export const COURANT_MONO = ['<a class="mono" href="#request" style="color:var(-
 /** A fixture page whose vendored spec says "template" for its chrome: the test plants the Courant chrome data in it. */
 export const plantedChrome = app => specOf(app).nav === 'template';
 export const unMono = h => once(h, COURANT_MONO[0], COURANT_MONO[1], 'generator page');
+export const unWallet = h => once(h, WALLET_CSS, '', 'generator page');
 /** The generator's page and the built page, each with its own known difference taken out (opts as diffOf's). */
 export const sidesOf = (a, b, opts = {}) => [
-  (opts.chrome ? unMono : x => x)(unFonts(a, 'generator page')).replace(STAMP, '<body>'),
+  (opts.chrome ? unMono : x => x)(unWallet(unFonts(a, 'generator page'))).replace(STAMP, '<body>'),
   unPlaceLogin(unForms(unAuth(unPhone(unFonts(b)), opts.hook || opts.login), opts.hook), opts.login).replace(STAMP, '<body>'),
 ];
 const maskWith = (regions, h) => regions.reduce((x, re) => { if (!re.test(x)) throw new Error(`fixture: region ${re} is not on the page`); return x.replace(re, '<!-- region -->'); }, h);
