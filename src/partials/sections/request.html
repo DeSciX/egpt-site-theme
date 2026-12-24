@@ -25,11 +25,6 @@
       </div>
       <div class="field"><label for="f-contact">{{slot:request.label.7}}</label><input id="f-contact" name="contact" type="email" placeholder="{{slot:request.input.placeholder.5}}" required></div>
       <div class="field"><label for="f-role">{{slot:request.label.8}}</label><select id="f-role" name="role"><option value="node">{{slot:request.option.1}}</option><option value="dev">{{slot:request.option.2}}</option><option value="reseller">{{slot:request.option.3}}</option><option value="referrer">{{slot:request.option.4}}</option><option value="unsure">{{slot:request.option.5}}</option></select></div>
-      <div class="wallet" id="wallet">
-        <div class="row"><div><b style="font-family:var(--sans)">{{slot:request.b}}</b><div class="need">{{slot:request.need.1}}</div></div><button class="btn btn-ghost btn-sm" type="button" id="btn-connect">{{slot:request.btn.1}}</button></div>
-        <div class="row" id="wallet-state" hidden><div class="bal">{{slot:request.bal}}</div><a class="btn btn-ghost btn-sm" id="btn-buy" href="https://descix.net" target="_blank" rel="noopener" hidden>{{slot:request.btn.2}}</a></div>
-        <p class="need">{{slot:request.need.2}}</p>
-      </div>
       <div class="cta-row"><button class="btn btn-primary" type="submit" disabled>{{slot:request.btn.3}}</button></div>
       <p id="form-err" class="small" style="color:var(--gold)" hidden>{{slot:request.small.2}}</p>
       <p id="form-fail" class="small" style="color:var(--gold)" hidden>{{slot:request.fail}}</p>

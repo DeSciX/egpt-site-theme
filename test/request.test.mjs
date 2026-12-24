@@ -450,3 +450,25 @@ test('a refused control is marked: the forms\' CSS (partials/forms.css) gives [a
   assert.throws(() => unForms(both.html, false), /the forms CSS is there 1 times, wants 0/);
   assert.throws(() => unForms(unForms(both.html, true), true), /0 times, wants 1/);
 });
+
+test('the licence form carries no wallet check: no element, slot, script, CSS or text of it survives in the built page, and an override of a removed slot refuses', () => {
+  const IDS = ['wallet', 'wallet-state', 'btn-connect', 'btn-buy', 'bal-amt', 'bal-verdict', 'need-amt'];
+  const SLOTS = ['request.b', 'request.need.1', 'request.btn.1', 'request.bal', 'request.btn.2', 'request.need.2'];
+  const TEXT = /Wallet check|Connect wallet|Try the other balance|Balance:|Buy EGPT on the markets|next enterprise licence needs|enough for the next licence|short of the next licence|2500000|12500000|Placeholder:|Powch SDK reads your wallet|nothing is read here/;
+  const w = world({ specs: { lic: S('lic', [{ use: 'request' }]) } });
+  const r = w.build('lic');
+  assert.equal(r.code, 0, r.err);
+  for (const id of IDS) assert.ok(!r.html.includes(`id="${id}"`) && !r.html.includes(`'${id}'`), `the built page names #${id}`);
+  assert.doesNotMatch(r.html, /class="wallet"|\.wallet\b/, 'the wallet markup or CSS');
+  assert.doesNotMatch(r.html, TEXT, 'the wallet check\'s text');
+  // the licence form itself is still there, its send button right after the role control
+  assert.match(formHtml(r.html, FORMS.licence.id), /<\/select><\/div>\n {6}<div class="cta-row"><button class="btn btn-primary" type="submit"/);
+  const P = loadPartials();
+  for (const slotId of SLOTS) {
+    assert.ok(!P.sections.request.includes(`{{slot:${slotId}}}`), `the request partial places ${slotId}`);
+    assert.ok(!COPY_SLOTS.some(s => s.id === slotId), `COPY_SLOTS lists ${slotId}`);
+    assert.throws(() => normalizeCopy({ schema: COPY_SCHEMA, slots: { [slotId]: 'x' } }, 'c.json'), new RegExp(`c\\.json: slot ${slotId.replace(/\./g, '\\.')} was removed; its replacement is nothing`));
+  }
+  assert.doesNotMatch(P.requestForm, /btn-connect|wallet|balance/i, 'the request-form script');
+  assert.doesNotMatch(tokensCss(), /\.wallet\b/, 'tokens.css');
+});

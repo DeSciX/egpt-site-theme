@@ -7,7 +7,7 @@ owns its spec, its chrome data (brand, links, legal line), its fragments and its
 with the CLI; an app that writes its own page takes the same chrome from `./chrome` `renderChrome`.
 
 ```
-npm i -D --save-exact @descix/egpt-site-theme@0.2.0-p4 @descix/frqtl-web@0.6.1-p3.1 @descix/app-sdk@0.10.1
+npm i -D --save-exact @descix/egpt-site-theme@0.2.0-p5 @descix/frqtl-web@0.6.1-p3.1 @descix/app-sdk@0.10.1
 # or @descix/frqtl-web@0.7.0-p5, with the app's roster file named in the spec ("roster")
 npx egpt-site-theme build frontpage/<app>.json --out site
 ```
@@ -166,9 +166,7 @@ set and follows no `prefers-color-scheme`.
 ## Copy slots
 
 Every text a theme partial shows is a slot in `COPY_SLOTS` (`{id, kind, default}`; `src/copy/*.json`), placed in the
-partials as `{{slot:<id>}}`, with one exception: the request-form script (`src/partials/scripts/request-form.js`)
-writes four strings of its own, `Connect wallet (Powch)`, `Try the other balance`, `enough for the next licence` and
-`short of the next licence`; they are not slots, and an override of `request.btn.1` does not reach the script's text. The
+partials as `{{slot:<id>}}`. The
 `intake.*` slots (the signed-out button label and the lines beside a form) and the `proposal.kind.<kind>` slots (the
 kind chooser's labels) are placed by the builder, not a partial: in the script's config and the chooser's options. Ids are `<section>.<element>[.<n>]`. `text` is plain text, escaped where it is placed;
 `html` is inline HTML (`HTML_ALLOWLIST`). An app overrides slots in its copy file:
@@ -178,7 +176,9 @@ kind chooser's labels) are placed by the builder, not a partial: in the script's
   "slots": { "proof.lede": "…", "technology.p.2": { "html": "…" } } }
 ```
 
-`normalizeCopy` refuses an unknown or removed slot (`REFUSED_SLOTS` names the replacement), a roster-owned text
+`normalizeCopy` refuses an unknown or removed slot (`REFUSED_SLOTS` names the replacement; the licence
+form's wallet check is removed, and its slots `request.b`, `request.need.1`, `request.need.2`, `request.btn.1`, `request.btn.2`
+and `request.bal` have none), a roster-owned text
 (`ROSTER_OWNED`), a wrong kind, placeholder text, or HTML outside the allowlist; the build refuses an override whose
 slot is not on the page. A slot id is public contract: adding one is minor; renaming or removing one, or changing its
 kind, is major.

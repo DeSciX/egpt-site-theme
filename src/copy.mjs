@@ -17,13 +17,16 @@ export const COPY_KINDS = Object.freeze(['text', 'html']);
 export const COPY_SLOTS = Object.freeze([...data('template-slots.json'), ...data('theme-slots.json')].map(Object.freeze));
 const BRAND = "the spec's brand.name", TAG = "the spec's brand.tag", NAV = "a link in the spec's nav (./chrome)";
 const FOOT = "a link in the spec's footer.links (./chrome)";
-/** Removed slot ids → what replaced them: the header and footer text is chrome data in the spec, not copy. */
+const WALLET = 'nothing: the licence form carries no wallet check';
+/** Removed slot ids → what replaced them: the header and footer text is chrome data in the spec, not copy; the licence
+ *  form's wallet check is removed with nothing in its place. */
 export const REFUSED_SLOTS = Object.freeze({
   'nav.b': BRAND, 'nav.span': TAG,
   ...Object.fromEntries(['nav.a.1', 'nav.a.2', 'nav.a.3', 'nav.a.4', 'nav.a.5', 'nav.a.6', 'nav.mono'].map(id => [id, NAV])),
   'footer.b': "the spec's footer.name", 'footer.span': "the spec's footer.tag",
   ...Object.fromEntries(['footer.a.1', 'footer.a.2', 'footer.a.3', 'footer.a.4', 'footer.a.5', 'footer.a.6', 'footer.a.7', 'footer.a.8', 'footer.a.9'].map(id => [id, FOOT])),
   'footer.legal': "the spec's footer.legal_html",
+  ...Object.fromEntries(['request.b', 'request.need.1', 'request.btn.1', 'request.bal', 'request.btn.2', 'request.need.2'].map(id => [id, WALLET])),
 });
 /** Text the page shows that is NOT copy: the showcase roster owns it, and no copy file may override it. */
 export const ROSTER_OWNED = Object.freeze({

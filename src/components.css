@@ -5,7 +5,7 @@
   --fail:#f08a80;      /* an outcome that fails and stops */
   --indet:#e6c25c;     /* an outcome that is indeterminate and stops */
   --declined:#93c2ea;  /* an outcome that declines with a stated objection and stops */
-  --go:#7fd8a8;        /* the outcome that goes on (the green of .wallet .ok, made a token) */
+  --go:#7fd8a8;        /* the outcome that goes on (the theme's green) */
 }
 
 /* a reading column with a docket of parts: a rail on a desktop, a sticky strip on a phone */

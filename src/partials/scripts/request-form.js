@@ -114,20 +114,4 @@
   }
   Object.keys(C.forms).forEach(function(id){wire(id,C.forms[id]);});
   egptSiteAuth.watch(function(s){state=s;labels();});
-  // the licence form's wallet check: a placeholder that shows two example balances (request.need.2 says so)
-  var wb=el('btn-connect'); if(wb){
-    var connected=false;
-    wb.addEventListener('click',function(){
-      connected=!connected;
-      var st=el('wallet-state'),bal=el('bal-amt'),v=el('bal-verdict'),buy=el('btn-buy');
-      st.hidden=false;
-      var mock=connected?2500000:12500000;
-      bal.textContent=mock.toLocaleString();
-      var enough=mock>=10000000;
-      v.textContent=enough?'enough for the next licence':'short of the next licence';
-      v.className=enough?'ok':'short';
-      buy.hidden=enough;
-      this.textContent=connected?'Try the other balance':'Connect wallet (Powch)';
-    });
-  }
 })();
